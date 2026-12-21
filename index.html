@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101713">
+<title>SimeInvest Capital</title>
+<style>
+:root{--bg:#0b100e;--panel:#141d18;--panel2:#1a261f;--line:#2a3a30;--green:#8ee0a5;--muted:#9aaba0;--white:#f2f7f3;--red:#ff8d8d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 20px 16px;background:linear-gradient(135deg,#17251c,#0b100e);border-bottom:1px solid var(--line)}
+.wrap{max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:11px}.logo{width:40px;height:40px;border-radius:12px;background:var(--green);color:#102016;display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{font-size:18px;letter-spacing:.3px}.sub{color:var(--muted);font-size:12px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{border:1px solid #42604a;color:var(--green);padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.5px}
+nav{display:flex;gap:8px;overflow:auto;padding:13px 0 0}nav button{background:transparent;color:var(--muted);border:1px solid transparent;padding:9px 13px;border-radius:9px;font:inherit;white-space:nowrap}nav button.active{background:var(--panel2);border-color:var(--line);color:var(--white)}
+main{max-width:1050px;margin:0 auto;padding:20px}.section{display:none}.section.active{display:block}.eyebrow{font-size:11px;color:var(--green);font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.h1{font-size:26px;margin:5px 0 3px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.metric{font-size:25px;font-weight:750;margin:5px 0}.label{font-size:12px;color:var(--muted)}.green{color:var(--green)}.notice{border:1px solid #4c624e;background:#17251b;border-radius:12px;padding:13px 15px;margin:15px 0;color:#c7e6ce}.notice b{color:var(--green)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.table{width:100%;border-collapse:collapse;margin-top:12px}.table th,.table td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:600}.tag{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:3px 7px;color:var(--muted)}.btn{background:var(--green);color:#102016;border:0;border-radius:9px;padding:10px 14px;font-weight:750;font-size:13px}.btn.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line)}input,select{width:100%;background:#0d1510;border:1px solid var(--line);border-radius:8px;padding:11px;color:var(--white);font:inherit;margin:5px 0 12px}label{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.empty{color:var(--muted);padding:22px 4px;text-align:center}.foot{color:#718078;font-size:11px;padding:22px 0 8px;border-top:1px solid var(--line);margin-top:25px}
+@media(max-width:650px){.grid{grid-template-columns:1fr 1fr}.grid .card:last-child{grid-column:1/-1}.formgrid{grid-template-columns:1fr}.h1{font-size:23px}.table th,.table td{padding:10px 5px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="topline"><div class="brand"><div class="logo">SC</div><div><strong>SIMEINVEST CAPITAL</strong><div class="sub">Independent thinking. Disciplined trading.</div></div></div><span class="pill">PAPER TRADING</span></div>
+ <nav>
+  <button class="active" data-tab="overview">Overview</button><button data-tab="watchlist">Watchlist</button><button data-tab="portfolio">Portfolio</button><button data-tab="journal">Trade journal</button><button data-tab="analyst">AI analyst</button>
+ </nav>
+</div></header>
+<main>
+<section id="overview" class="section active">
+ <div class="eyebrow">Fund dashboard · ASX 200</div><div class="h1">Good afternoon, Chief Investment Officer.</div><div class="muted">A small fund. A serious process.</div>
+ <div class="notice"><b>Research mode only.</b> This dashboard does not receive live market prices, provide financial advice or place trades. Confirm all market information independently.</div>
+ <div class="grid">
+  <div class="card"><div class="label">Starting capital</div><div class="metric" id="startMetric">$200.00</div><div class="label">AUD · initial paper balance</div></div>
+  <div class="card"><div class="label">Available cash</div><div class="metric green" id="cashMetric">$200.00</div><div class="label">No open positions recorded</div></div>
+  <div class="card"><div class="label">Paper P/L</div><div class="metric" id="plMetric">$0.00</div><div class="label">Excludes unrecorded costs</div></div>
+ </div>
+ <div class="card"><div class="row"><strong>Fund status</strong><span class="tag">NO LIVE TRADES</span></div><p class="muted">The objective is to identify disciplined ASX momentum opportunities, record the reasoning and learn from outcomes. Cash is a valid position.</p><div class="row"><span class="label">Current paper positions</span><strong id="positionsCount">0</strong></div></div>
+ <div class="card" style="margin-top:12px"><strong>Investment rules</strong><ul class="muted"><li>Paper trading only — no broker connection or live orders.</li><li>No leverage, borrowing or averaging down.</li><li>Never force a trade. If evidence is weak, record NO TRADE.</li><li>Include brokerage and spread in every simulation.</li><li>Record entry rationale, invalidation and exit rationale.</li></ul></div>
+</section>
+<section id="watchlist" class="section">
+ <div class="eyebrow">Research candidates</div><div class="h1">Watchlist</div><p class="muted">Illustrative starter list only — not live quotes or recommendations. Update only after checking current ASX data.</p>
+ <div class="card"><table class="table"><thead><tr><th>Code</th><th>Company</th><th>Status</th></tr></thead><tbody>
+ <tr><td><b>CDA</b></td><td>Codan</td><td><span class="tag">Review</span></td></tr><tr><td><b>RHC</b></td><td>Ramsay Health Care</td><td><span class="tag">Review</span></td></tr><tr><td><b>TWE</b></td><td>Treasury Wine Estates</td><td><span class="tag">Review</span></td></tr><tr><td><b>BHP</b></td><td>BHP Group</td><td><span class="tag">Monitor</span></td></tr><tr><td><b>WES</b></td><td>Wesfarmers</td><td><span class="tag">Monitor</span></td></tr>
+ </tbody></table></div>
+</section>
+<section id="portfolio" class="section">
+ <div class="eyebrow">Capital allocation</div><div class="h1">Portfolio settings</div>
+ <div class="card"><label for="starting">Starting paper capital (AUD)</label><input id="starting" type="number" min="0" step="1" value="200"><button class="btn" id="saveStart">Save capital</button><p class="muted">This is a local demo. Your changes are saved in this browser on this device only.</p></div>
+ <div class="card" style="margin-top:12px"><strong>Trading mandate</strong><p class="muted">ASX 200 · momentum · days to weeks · paper trading · manual review required.</p></div>
+</section>
+<section id="journal" class="section">
+ <div class="eyebrow">Learning ledger</div><div class="h1">Trade journal</div>
+ <div class="card"><div class="formgrid"><div><label for="ticker">Ticker</label><input id="ticker" placeholder="e.g. BHP" maxlength="8"></div><div><label for="side">Side</label><select id="side"><option>Buy</option><option>Sell</option></select></div><div><label for="price">Price (AUD)</label><input id="price" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label for="units">Units</label><input id="units" type="number" min="0" step="0.01" placeholder="0"></div></div><label for="reason">Reason / exit notes</label><input id="reason" placeholder="Setup, risk and invalidation..."><button class="btn" id="addTrade">Add journal entry</button></div>
+ <div class="card" style="margin-top:12px"><div class="row"><strong>Entries</strong><button class="btn secondary" id="clearTrades">Clear journal</button></div><div id="journalList" class="empty">No entries yet. Keep the first trade for when the evidence is there.</div></div>
+</section>
+<section id="analyst" class="section">
+ <div class="eyebrow">Research desk</div><div class="h1">AI analyst</div>
+ <div class="notice">The analyst is currently a prompt hand-off, not an embedded live AI or market-data feed.</div>
+ <div class="card"><label for="question">What should the analyst investigate?</label><input id="question" placeholder="e.g. Review BHP momentum and latest announcements"><button class="btn" id="ask">Prepare research request</button><p class="muted">This opens a prepared question in ChatGPT so the research can be completed with current sources.</p></div>
+</section>
+<div class="foot">SimeInvest Capital · Prototype v1 · Data is not live · Paper trading only</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let starting=Number(localStorage.getItem('sic_start')||200);
+let trades=JSON.parse(localStorage.getItem('sic_trades')||'[]');
+function money(n){return new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'}).format(n)}
+function render(){ $('#starting').value=starting;$('#startMetric').textContent=money(starting);$('#cashMetric').textContent=money(starting);$('#plMetric').textContent=money(0);$('#positionsCount').textContent='0';let box=$('#journalList');if(!trades.length){box.className='empty';box.textContent='No entries yet. Keep the first trade for when the evidence is there.'}else{box.className='';box.innerHTML='<table class="table"><thead><tr><th>Code</th><th>Side</th><th>Price</th><th>Units</th></tr></thead><tbody>'+trades.map(t=>`<tr><td><b>${t.code}</b></td><td>${t.side}</td><td>${money(t.price)}</td><td>${t.units}</td></tr>`).join('')+'</tbody></table>'}}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button,.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.tab).classList.add('active')}));
+$('#saveStart').onclick=()=>{starting=Math.max(0,Number($('#starting').value)||0);localStorage.setItem('sic_start',starting);render()};
+$('#addTrade').onclick=()=>{let code=$('#ticker').value.trim().toUpperCase(),price=Number($('#price').value),units=Number($('#units').value);if(!code||price<=0||units<=0){alert('Enter a ticker, a price and a unit quantity.');return}trades.push({code,side:$('#side').value,price,units,reason:$('#reason').value});localStorage.setItem('sic_trades',JSON.stringify(trades));$('#ticker').value=$('#price').value=$('#units').value=$('#reason').value='';render()};
+$('#clearTrades').onclick=()=>{if(confirm('Clear all local journal entries?')){trades=[];localStorage.removeItem('sic_trades');render()}};
+$('#ask').onclick=()=>{let q=$('#question').value.trim();if(!q){alert('Enter a research question first.');return}location.href='https://chatgpt.com/?q='+encodeURIComponent('For SimeInvest Capital, a $200 AUD ASX 200 paper-trading experiment, research this question using current sources and timestamps. No live trades or leverage. If evidence is insufficient, say NO TRADE. Question: '+q)};
+render();
+</script>
+</body></html>
